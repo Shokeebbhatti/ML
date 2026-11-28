@@ -1,537 +1,609 @@
-1....................
-#include <stdio.h>
-#include <conio.h>
-int main()
-{
-    int c1, c2, c3, temp;
-    int locks, stocks, barrels, totallocks, totalstocks, totalbarrels;
-    float lockprice, stockprice, barrelprice, locksales, stocksales, barrelsales, sales, com;
-    lockprice = 45.0;
-    stockprice = 30.0;
-    barrelprice = 25.0;
-    totallocks = 0;
-    totalstocks = 0;
-    totalbarrels = 0;
-    printf("Enter the number of locks and to exit press -1\n");
-    scanf("%d", &locks);
-    while (locks != -1)
-    {
-        c1 = (locks <= 0 || locks > 70);
-        printf("\nEnter the number of stocks and barrels\n");
-        scanf("%d %d", &stocks, &barrels);
-        c2 = (stocks <= 0 || stocks > 80);
-        c3 = (barrels <= 0 || barrels > 90);
-        if (c1)
-            printf("\nValue of locks are not in the range of 1.... 70\n");
-        else
-        {
-            temp = totallocks + locks;
-            if (temp > 70)
-                printf("New totallocks = %d not in the range of 1.....70\n", temp);
-            else
-                totallocks = temp;
-        }
-        printf("Total locks = %d", totallocks);
-        if (c2)
-            printf("\n Value of stocks not in the range of 1.... 80\n");
-        else
-        {
-            temp = totalstocks + stocks;
-            if (temp > 80)
-                printf("\nNew total stocks = %d not in the range of 1.... 80", temp);
-            else
-                totalstocks = temp;
-        }
-        printf("\nTotal stocks = %d", totalstocks);
-        if (c3)
-            printf("\n Value of barrels not in the range of 1.....90\n");
-        else
-        {
-            temp = totalbarrels + barrels;
-            if (temp > 90)
-                printf("\nNew total barrels = %d not in the range of 1.....90\n", temp);
-            else
-                totalbarrels = temp;
-        }
-        printf("\nTotal barrels=%d", totalbarrels);
-        printf("\nEnter the number of locks and to exit press -1\n");
-        scanf("%d", &locks);
-    }
-    printf("\n Total locks = %d", totallocks);
-    printf("\n Total stocks = %d", totalstocks);
-    printf("\n Total barrels = %d", totalbarrels);
-    locksales = totallocks * lockprice;
-    stocksales = totalstocks * stockprice;
-    barrelsales = totalbarrels * barrelprice;
-    sales = locksales + stocksales + barrelsales;
-    printf("\n Total sales = %f", sales);
-    if (sales > 1800)
-    {
-        com = 0.10 * 1000;
-        com = com + (0.15 * 800);
-        com = com + 0.20 * (sales - 1800);
-    }
-    else if (sales > 1000)
-    {
-        com = 0.10 * 1000;
-        com = com + 0.15 * (sales - 1000);
-    }
-    else
-        com = 0.10 * sales;
-    printf("\nCommission = %f", com);
-    getch();
-    return 0;
-}
-
-2........................
-#include <stdio.h>
-#include <conio.h>
-#include <stdlib.h>
-
-void main()
-{
-    int month[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
-    int d, m, y, nd, nm, ny, ndays;
-
-    printf("Enter the date, month, year (dd mm yyyy): ");
-    scanf("%d%d%d", &d, &m, &y);
-
-    if (y < 1812 || y > 2012)
-    {
-        printf("Invalid Input Year");
-        exit(0);
-    }
-
-    if (m < 1 || m > 12)
-    {
-        printf("Invalid Input Month");
-        exit(0);
-    }
-
-    ndays = month[m - 1];
-    if (m == 2)
-    {
-        if (y % 100 == 0)
-        {
-            if (y % 400 == 0)
-                ndays = 29;
-        }
-        else if (y % 4 == 0)
-        {
-            ndays = 29;
-        }
-    }
-
-    if (d <= 0 || d > ndays)
-    {
-        printf("Invalid Input Day");
-        exit(0);
-    }
-
-    nd = d + 1;
-    nm = m;
-    ny = y;
-
-    if (nd > ndays)
-    {
-        nd = 1;
-        nm++;
-    }
-
-    if (nm > 12)
-    {
-        nm = 1;
-        ny++;
-    }
-
-    printf("\n Given date is %d:%d:%d", d, m, y);
-    printf("\n Next day's date is %d:%d:%d", nd, nm, ny);
-    getch();
-}
-
-3..........................
-#include <stdio.h>
-#include <conio.h>
-int main()
-{
-    int locks, stocks, barrels, t_sales, flag = 0;
-    float commission;
-    printf("Enter the total number of locks");
-    scanf("%d", &locks);
-    if ((locks <= 0) || (locks > 70))
-    {
-        flag = 1;
-    }
-    printf("Enter the total number of stocks");
-    scanf("%d", &stocks);
-    if ((stocks <= 0) || (stocks > 80))
-    {
-        flag = 1;
-    }
-    printf("Enter the total number of barrelss");
-    scanf("%d", &barrels);
-    if ((barrels <= 0) || (barrels > 90))
-    {
-        flag = 1;
-    }
-    if (flag == 1)
-    {
-        printf("invalid input");
-        getch();
-        exit(0);
-    }
-    t_sales = (locks * 45) + (stocks * 30) + (barrels * 25);
-    if (t_sales <= 1000)
-    {
-        commission = 0.10 * t_sales;
-    }
-    else if (t_sales < 1800)
-    {
-        commission = 0.10 * 1000;
-        commission = commission + (0.15 * (t_sales - 1000));
-    }
-    else
-    {
-        commission = 0.10 * 1000;
-        commission = commission + (0.15 * 800);
-        commission = commission + (0.20 * (t_sales - 1800));
-    }
-    printf("The total sales is %d \n The commission is %f", t_sales,
-           commission);
-    getch();
-    return;
-}
-
-4...................................
-
-#include <stdio.h>
-#include <conio.h>
-#include <stdlib.h>
-
-int main()
-{
-    int month[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
-    int d, m, y, nd, nm, ny, ndays;
-
-    printf("enter the date,month,year");
-    scanf("%d%d%d", &d, &m, &y);
-
-    ndays = month[m - 1];
-
-    if (y <= 1812 || y > 2012)
-    {
-        printf("Invalid Input Year");
-        exit(0);
-    }
-
-    if (d <= 0 || d > ndays)
-    {
-        printf("Invalid Input Day");
-        exit(0);
-    }
-
-    if (m < 1 || m > 12)
-    {
-        printf("Invalid Input Month");
-        exit(0);
-    }
-
-    if (m == 2)
-    {
-        if (y % 100 == 0)
-        {
-            if (y % 400 == 0)
-                ndays = 29;
-        }
-        else if (y % 4 == 0)
-            ndays = 29;
-    }
-
-    nd = d + 1;
-    nm = m;
-    ny = y;
-
-    if (nd > ndays)
-    {
-        nd = 1;
-        nm++;
-    }
-
-    if (nm > 12)
-    {
-        nm = 1;
-        ny++;
-    }
-
-    printf("\n Given date is %d:%d:%d", d, m, y);
-    printf("\n Next day’s date is %d:%d:%d", nd, nm, ny);
-
-    getch();
-    return 0;
-}
-
-5.............................
-
-#include <stdio.h>
-#include <conio.h>
-
-int main()
-{
-    int a, b, c, c1, c2, c3;
-
-    do
-    {
-        printf("Enter sides of triangle:\n");
-        scanf("%d %d %d", &a, &b, &c);
-
-        c1 = ((a >= 1) && (a <= 10));
-        c2 = ((b >= 1) && (b <= 10));
-        c3 = ((c >= 1) && (c <= 10));
-
-        if (!c1)
-            printf("Value of a is out of range:");
-        if (!c2)
-            printf("Value of b is out of range:");
-        if (!c3)
-            printf("Value of c is out of range:");
-    } while (!c1 || !c2 || !c3);
-
-    if ((a + b) > c && (b + c) > a && (c + a) > b)
-    {
-        if (a == b && b == c)
-            printf("Triangle is Equilateral \n");
-        else if (a != b && b != c && c != a)
-            printf("Triangle is Scalar \n");
-        else
-            printf("Triangle is Isosceles \n");
-    }
-    else
-        printf("Triangle Can’t be formed \n");
-
-    getch();
-    return 0;
-}
-
-6..............................
-package stlab1;
-
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.chrome.ChromeDriver;
-
-public class Webpage {
-    public static void main(String[] args) {
-        ChromeDriver driver = new ChromeDriver();
-
-        driver.get("https://the-internet.herokuapp.com/login");
-
-        driver.manage().window().maximize();
-
-        WebElement username = driver.findElement(By.id("username"));
-        username.sendKeys("tomsmith");
-
-        WebElement password = driver.findElement(By.id("password"));
-        password.sendKeys("SuperSecretPassword!");
-
-        WebElement loginBtn = driver.findElement(By.id("submit"));
-        loginBtn.click();
-
-        try {
-            Thread.sleep(3000);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
-
-        driver.quit();
-    }
-}
-
-7.......................
-package stlab2;
-
-import java.io.File;
-
-public class DesktopItemCounter {
-    public static void main(String[] args) {
-        String desktopPath = System.getProperty("user.home") + "\\Desktop";
-
-        File desktopFolder = new File(desktopPath);
-
-        if (desktopFolder.exists() && desktopFolder.isDirectory()) {
-            File[] items = desktopFolder.listFiles();
-
-            if (items != null) {
-                System.out.println("Number of items on Desktop: " + items.length);
-
-                for (File item : items) {
-                    System.out.println("-" + item.getName());
-                }
-            } else {
-                System.out.println("could not read contents of Desktop");
-            }
-        } else {
-            System.out.println("Desktop folder not found at :" + desktopPath);
-        }
-    }
-}
-
-8...........................
-
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-
-import org.apache.poi.ss.usermodel.Row;
-import org.apache.poi.xssf.usermodel.XSSFSheet;
-import org.apache.poi.xssf.usermodel.XSSFWorkbook;
-
-public class UpdateExcel {
-
-    public static void main(String[] args) {
-
-        try {
-            String filePath = "D:\\students.xlsx";
-
-            FileInputStream fis = new FileInputStream(filePath);
-            XSSFWorkbook workbook = new XSSFWorkbook(fis);
-            XSSFSheet sheet = workbook.getSheetAt(0);
-
-            Object[][] data = {
-                    {101, "Amit", "CSE", 85},
-                    {102, "Riya", "ECE", 90},
-                    {103, "Kiran", "ME", 78},
-                    {104, "Sneha", "EEE", 88},
-                    {105, "Rahul", "Civil", 82},
-                    {106, "Pooja", "ISE", 91}
-            };
-
-            for (int i = 0; i < data.length; i++) {
-
-                Row row = sheet.getRow(i + 1);
-
-                if (row == null) {
-                    row = sheet.createRow(i + 1);
-                }
-
-                row.createCell(0).setCellValue((Integer) data[i][0]);
-                row.createCell(1).setCellValue((String) data[i][1]);
-                row.createCell(2).setCellValue((String) data[i][2]);
-                row.createCell(3).setCellValue((Integer) data[i][3]);
-            }
-
-            fis.close();
-
-            FileOutputStream fos = new FileOutputStream(filePath);
-            workbook.write(fos);
-
-            fos.close();
-            workbook.close();
-
-            System.out.println("6 Student records updated successfully.");
-
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
-}
-
-9...................
-package stlab3;
-
-import java.util.List;
-
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.chrome.ChromeDriver;
-
-public class Objects {
-    public static void main(String[] args) {
-        ChromeDriver driver = new ChromeDriver();
-
-        try {
-            driver.get("https://example.com");
-
-            driver.manage().window().maximize();
-
-            Thread.sleep(10000);
-
-            List<WebElement> allElements = driver.findElements(By.xpath("//*"));
-
-            System.out.println("Total number of objects on the page: " + allElements.size());
-
-            for (WebElement element : allElements) {
-                System.out.println("- <" + element.getTagName() + ">");
-            }
-
-        } catch (InterruptedException e) {
-            System.out.println("Thread interrupted: " + e.getMessage());
-
-        } catch (Exception e) {
-            e.printStackTrace();
-
-        } finally {
-            driver.quit();
-        }
-    }
-}
-
-10.....................
-package stlab4;
-
-import java.util.List;
-
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.support.ui.Select;
-
-public class Combobox {
-    public static void main(String[] args) {
-
-        ChromeDriver driver = new ChromeDriver();
-
-        try {
-            driver.get("file:///C://Users//bhatt//OneDrive//Desktop//ML/combobox.html");
-
-            driver.manage().window().maximize();
-
-            Thread.sleep(30000);
-
-            WebElement dropdown = driver.findElement(By.tagName("select"));
-
-            Select select = new Select(dropdown);
-
-            List<WebElement> options = select.getOptions();
-
-            System.out.println("Number of options in the combo box is: " + options.size());
-
-            for (WebElement option : options) {
-                System.out.println("- " + option.getText());
-            }
-
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-
-        } catch (Exception e) {
-            e.printStackTrace();
-
-        } finally {
-            driver.quit();
-        }
-    }
-}
-<!DOCTYPE html>
-<html>
-<head>
-<title> Combo Box Test </title>
-</head>
-<body>
-<h2> Select your option: </h2>
-<select id = MyDropdown">
-<option value = "1"> option One </option>
-<option value = "2"> option Two </option>
-<option value = "3"> option Three </option>
-</select>
-</body>
-</html>
+Program1.R
 
+x <- c(1, 2, 3, 4, 5)
 
+y <- c(2, 4, 6, 8, 10)
+
+ 
+
+cor_test_result <- cor.test(x, y, method = "pearson")
+
+print(cor_test_result)
+
+ 
+
+data <- data.frame(
+
+  var1 = c(1, 2, 3, 4, 5),
+
+  var2 = c(2, 4, 6, 8, 10),
+
+  var3 = c(5, 6, 7, 8, 9)
+
+)
+
+cor_matrix <- cor(data, method = "pearson")
+
+print(cor_matrix)
+
+ 
+
+group1 <- c(1, 2, 3, 4, 5)
+
+group2 <- c(2, 3, 4, 5, 6)
+
+ 
+
+t_test_result <- t.test(group1, group2, var.equal = TRUE)
+
+print(t_test_result)
+
+ 
+
+group <- factor(c("A", "A", "B", "B", "C", "C"))
+
+value <- c(1, 2, 3, 4, 5, 6)
+
+ 
+
+anova_result <- aov(value ~ group)
+
+summary(anova_result)
+
+
+
+Program 2 – Data Exploration and Pre-processing
+
+Program2.R
+
+library(dplyr)
+
+library(ggplot2)
+
+library(corrplot)
+
+cars_multi <-read.csv("cars_multi.csv")
+
+cars_price <-read.csv("cars_price.csv")
+
+ 
+
+head(cars_multi)
+
+head(cars_price)
+
+dim(cars_multi)
+
+dim(cars_price)
+
+cars <-left_join(cars_multi, cars_price, by ="ID")
+
+ 
+
+colnames(cars)
+
+sum(!complete.cases(cars))
+
+summary(cars)
+
+str(cars)
+
+ 
+
+ggplot(cars, aes(mpg)) +
+
+geom_histogram(binwidth =5) +
+
+labs(title ="Histogram of MPG", y ="Count") +
+
+theme_classic()
+
+ 
+
+ggplot(cars, aes(cylinders)) +
+
+geom_bar() +
+
+labs(title ="Cylinders", y ="Count") +
+
+theme_classic()
+
+ 
+
+boxplot(cars$displacement, data=cars$displacement, main="Box Plot Displacement",
+
+xlab="", ylab="Displacement")
+
+ 
+
+count(cars[as.character(cars$horsepower) == "?",])
+
+ 
+
+ggplot(cars, aes(weight)) +
+
+geom_histogram(binwidth =5) +
+
+labs(title ="Histogram of Weight", y ="Count") +
+
+theme_classic()
+
+ 
+
+ggplot(cars, aes(acceleration)) +
+
+geom_density() +
+
+labs(title ="Density of Weight") +
+
+theme_classic()
+
+ 
+
+to_Plot <-as.data.frame(table(cars$model))
+
+colnames(to_Plot) <-c("Model", "Frequency")
+
+ 
+
+ggplot(to_Plot, aes(x = Model, y = Frequency)) +
+
+geom_bar(stat ="identity") +
+
+labs(title ="Model") +
+
+theme_classic()
+
+ 
+
+ggplot(cars, aes(origin)) +
+
+geom_bar() +
+
+labs(title ="Origin", y ="Count") +
+
+theme_classic()
+
+ 
+
+cars$price <-as.integer(cars$price)
+
+ 
+
+boxplot(cars$price, data=cars$price, main="Price BoxPLot",
+
+xlab="", ylab="Price")
+
+ 
+
+to_Plot <-as.data.frame(table(cars$price))
+
+colnames(to_Plot) <-c("Price", "Frequency")
+
+ 
+
+ggplot(head(to_Plot[ order(-to_Plot[,2]), ]), aes(x =reorder(Price, Frequency), y = Frequency)) +
+
+geom_bar(stat ="identity") +
+
+labs(title ="Common Price", x ="Price") +
+
+theme_classic() +
+
+coord_flip()
+
+ 
+
+cars$horsepower <-as.numeric(as.character(cars$horsepower))
+
+cars <-cars[complete.cases(cars),]
+
+ 
+
+cars <-cars[,-1]
+
+ 
+
+nums <-sapply(cars, is.numeric)
+
+correlations <-cor(cars[,nums])
+
+corrplot(correlations, order ="hclust")
+
+
+
+
+Program 3 – Linear Regression
+
+Program3.R
+
+library(dplyr)
+
+library(ggplot2)
+
+library(caret)
+
+library(datarium)
+
+ 
+
+data("marketing", package ="datarium")
+
+ 
+
+head(marketing)
+
+dim(marketing)
+
+summary(marketing)
+
+str(marketing)
+
+sum(!complete.cases(marketing))
+
+ggplot(marketing, aes(sales)) +
+
+geom_histogram(binwidth =5) +
+
+labs(title ="Histogram of Sales", y ="Count") +
+
+theme_classic()
+
+ 
+
+ggplot(marketing, aes(x = youtube, y = sales)) +
+
+geom_point() +
+
+stat_smooth()
+
+ 
+
+cor(marketing$sales, marketing$youtube)
+
+set.seed(123)
+
+training.samples <-marketing$sales %>%createDataPartition(p =0.8, list =FALSE)
+
+ 
+
+train.data <-marketing[training.samples,]
+
+test.data <-marketing[-training.samples,]
+
+ 
+
+model <-lm(sales ~youtube, data = train.data)
+
+ 
+
+summary(model)$coef
+
+ 
+
+predictions <-model %>%predict(test.data)
+
+ 
+
+RMSE(predictions, test.data$sales)
+
+R2(predictions, test.data$sales)
+
+newdata <-data.frame(youtube=c(0,1000))
+
+ 
+
+predictions <-model %>%predict(newdata)
+
+predictions
+
+
+
+
+Program 4 – Multiple Linear Regression
+
+Program4.R
+
+library(tidyverse)
+
+library(ggplot2)
+
+library(caret)
+
+library(datarium)
+
+ 
+
+data("marketing", package ="datarium")
+
+ 
+
+head(marketing)
+
+dim(marketing)
+
+summary(marketing)
+
+str(marketing)
+
+sum(!complete.cases(marketing))
+
+ggplot(marketing, aes(sales)) +
+
+geom_histogram(binwidth =5) +
+
+labs(title ="Histogram of Sales", y ="Count") +
+
+theme_classic()
+
+ 
+
+ggplot(marketing, aes(x = youtube, y = sales)) +
+
+geom_point() +
+
+stat_smooth()
+
+ 
+
+cor(marketing$sales, marketing$youtube)
+
+cor(marketing$sales, marketing$facebook)
+
+cor(marketing$sales, marketing$newspaper)
+
+set.seed(123)
+
+training.samples <-marketing$sales %>%createDataPartition(p =0.8, list =FALSE)
+
+ 
+
+train.data <-marketing[training.samples,]
+
+test.data <-marketing[-training.samples,]
+
+ 
+
+model <-lm(sales ~youtube +facebook +newspaper, data = train.data)
+
+model <-lm(sales ~., data = train.data)
+
+summary(model)$coef
+
+ 
+
+predictions <-model %>%predict(test.data)
+
+ 
+
+RMSE(predictions, test.data$sales)
+
+R2(predictions, test.data$sales)
+
+newdata <-data.frame(youtube=2000, facebook=1000, newspaper=1000)
+
+predictions <-model %>%predict(newdata)
+
+predictions
+
+
+
+
+
+Program 5 – K-NN Algorithm
+
+Program5.R
+
+loan <-read.csv("credit_data.csv")
+
+ 
+
+str(loan)
+
+ 
+
+loan.subset <-loan[c('Creditability','Age..years.','Sex...Marital.Status','Occupation','Account.Balance','Credit.Amount','Length.of.current.employment','Purpose')]
+
+ 
+
+str(loan.subset)
+
+ 
+
+head(loan.subset)
+
+ 
+
+normalize <-function(x) {
+
+return ((x -min(x)) /(max(x) -min(x))) }
+
+ 
+
+loan.subset.n <-as.data.frame(lapply(loan.subset[,2:8], normalize))
+
+head(loan.subset.n)
+
+set.seed(123)
+
+dat.d <-sample(1:nrow(loan.subset.n),size=nrow(loan.subset.n)*0.7,replace=FALSE)
+
+ 
+
+train.loan <-loan.subset[dat.d,]
+
+test.loan <-loan.subset[-dat.d,]
+
+ 
+
+train.loan_labels <-loan.subset[dat.d,1]
+
+test.loan_labels <-loan.subset[-dat.d,1]
+
+ 
+
+library(class)
+
+ 
+
+NROW(train.loan_labels)
+
+ 
+
+knn.26<-knn(train=train.loan, test=test.loan, cl=train.loan_labels, k=26)
+
+knn.27<-knn(train=train.loan, test=test.loan, cl=train.loan_labels, k=27)
+
+ 
+
+ACC.26<-100*sum(test.loan_labels ==knn.26)/NROW(test.loan_labels)
+
+ACC.27<-100*sum(test.loan_labels ==knn.27)/NROW(test.loan_labels)
+
+ 
+
+ACC.26
+
+ACC.27
+
+ 
+
+table(knn.26 ,test.loan_labels)
+
+knn.26
+
+table(knn.27 ,test.loan_labels)
+
+knn.27
+
+ 
+
+library(caret)
+
+confusionMatrix(table(knn.26 ,test.loan_labels))
+
+ 
+
+i=1
+
+k.optm=1
+
+for (i in1:28){
+
+  knn.mod <-knn(train=train.loan, test=test.loan, cl=train.loan_labels, k=i)
+
+  k.optm[i] <-100*sum(test.loan_labels ==knn.mod)/NROW(test.loan_labels)
+
+  k=i
+
+cat(k,'=',k.optm[i],'') }
+
+plot(k.optm, type="b", xlab="K- Value",ylab="Accuracy level")
+
+
+
+Program 6 – Recommendation System
+
+Program6.R
+
+library(recommenderlab)
+
+library(ggplot2)
+
+library(data.table)
+
+ 
+
+df_data <-fread('data.csv')
+
+df_data[ ,InvoiceDate :=as.Date(InvoiceDate)]
+
+ 
+
+df_data[Quantity<=0,Quantity:=NA]
+
+df_data[UnitPrice<=0,UnitPrice:=NA]
+
+df_data <-na.omit(df_data)
+
+ 
+
+setkeyv(df_data, c('StockCode', 'Description'))
+
+itemCode <-unique(df_data[, c('StockCode', 'Description')])
+
+setkeyv(df_data, NULL)
+
+ 
+
+df_train_ori <-dcast(df_data, CustomerID ~StockCode, value.var ='Quantity',fun.aggregate = sum, fill=0)
+
+ 
+
+CustomerId <-df_train_ori[,1]
+
+ 
+
+df_train_ori <-df_train_ori[,-c(1,3504:3508)]
+
+ 
+
+for (i innames(df_train_ori))
+
+  df_train_ori[is.na(get(i)), (i):=0]
+
+ 
+
+df_train <-as.matrix(df_train_ori)
+
+df_train <-df_train[rowSums(df_train) >5,colSums(df_train) >5]
+
+df_train <-binarize(as(df_train, "realRatingMatrix"), minRatin =1)
+
+ 
+
+which_train <-sample(x =c(TRUE, FALSE), size =nrow(df_train),replace =TRUE, prob =c(0.8, 0.2))
+
+y <-df_train[!which_train]
+
+x <-df_train[which_train]
+
+ 
+
+recommender_models<-recommender Registry $get_entries(dataType="binaryRatingMatrix")
+
+recommender_models $IBCF_binary Rating Matrix $parameters
+
+ 
+
+method <- 'IBCF'
+
+parameter <-list(method ='Jaccard')
+
+n_recommended <-5
+
+n_training <-1000
+
+recc_model <-Recommender(data = x, method = method, parameter = parameter)
+
+model_details <-getModel(recc_model)
+
+ 
+
+recc_predicted <-predict(object = recc_model, newdata=y,n = n_recommended, type="topNList")
+
+ 
+
+as(recc_predicted,"list")[1:5]
+
+ 
+
+user_1<-CustomerId[as.integer(names(recc_predicted@items[1]))]
+
+ 
+
+vvv <-recc_predicted@items[[1]]
+
+vvv <-rownames(model_details$sim)[vvv]
+
+itemCode[vvv]
